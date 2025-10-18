@@ -3,22 +3,22 @@ package calculator
 import camp.nextstep.edu.missionutils.Console
 
 fun stringCalculator(inputString: String): Int {
-    val delimiter = getDelimiter(inputString)
+    val numberString = getDelimiterAndNumbers(inputString)
     return 0
 }
 
-fun getDelimiter(inputString: String): String {
-    val defaultDelimiter = ",:"
-    val customDelimiterRegex = Regex("//(.*?)\\\\n")
+private fun getDelimiterAndNumbers(inputString: String): List<String> {
+    var delimiter = ",:"
+    val customDelimiterRegex = Regex("//(.*)\\\\n(.*)")
     val customDelimiterResult = customDelimiterRegex.find(inputString)
+    var numberString = inputString
     if (customDelimiterResult != null) {
         val customDelimiterString = customDelimiterResult.groupValues[1].trim()
-        if (customDelimiterString.isEmpty()) return "[$defaultDelimiter]"
+        numberString = customDelimiterResult.groupValues[2].trim()
         val customChars = customDelimiterString.replace(Regex("""[\\-^\]]""")) { "\\${it.value}" }
-        println(customChars)
-        return "[$defaultDelimiter$customChars]"
+        delimiter = "[$delimiter$customChars]"
     }
-    return "[$defaultDelimiter]"
+    return numberString.split(delimiter.toRegex())
 }
 
 fun main() {
