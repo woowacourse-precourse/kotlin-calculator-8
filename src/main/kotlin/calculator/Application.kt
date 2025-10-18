@@ -2,9 +2,9 @@ package calculator
 
 import camp.nextstep.edu.missionutils.Console
 
-fun stringCalculator(inputString: String): Int {
+private fun stringCalculator(inputString: String) {
     val numberString = getDelimiterAndNumbers(inputString)
-    return 0
+
 }
 
 private fun getDelimiterAndNumbers(inputString: String): List<String> {
@@ -18,16 +18,23 @@ private fun getDelimiterAndNumbers(inputString: String): List<String> {
         val customChars = customDelimiterString.replace(Regex("""[\\-^\]]""")) { "\\${it.value}" }
         delimiter = "[$delimiter$customChars]"
     }
-    return numberString.split(delimiter.toRegex())
+    try {
+        return numberString.split(delimiter.toRegex())
+    } catch (e: Exception) {
+        throw IllegalArgumentException("잘못된 입력입니다.")
+    }
+
+}
+
+private fun sumString(numberString: List<String>): Int {
+
+    return 0
 }
 
 fun main() {
     // TODO: 프로그램 구현
     println("덧셈할 문자열을 입력해 주세요.")
     val inputString = Console.readLine()
-    if (inputString.isNullOrBlank()) {
-        println("0")
-    } else {
-        stringCalculator(inputString)
-    }
+    if (inputString.isNullOrBlank()) println("0")
+    else stringCalculator(inputString)
 }
