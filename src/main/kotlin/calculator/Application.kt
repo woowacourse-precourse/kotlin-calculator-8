@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Console
 
 private fun stringCalculator(inputString: String) {
     val numberString = getDelimiterAndNumbers(inputString)
-
+    println(sumString(numberString))
 }
 
 private fun getDelimiterAndNumbers(inputString: String): List<String> {
@@ -18,17 +18,18 @@ private fun getDelimiterAndNumbers(inputString: String): List<String> {
         val customChars = customDelimiterString.replace(Regex("""[\\-^\]]""")) { "\\${it.value}" }
         delimiter = "[$delimiter$customChars]"
     }
-    try {
-        return numberString.split(delimiter.toRegex())
-    } catch (e: Exception) {
-        throw IllegalArgumentException("잘못된 입력입니다.")
-    }
-
+    if (numberString.isBlank()) return emptyList()
+    return numberString.split(delimiter.toRegex())
 }
 
 private fun sumString(numberString: List<String>): Int {
+    if (numberString.isEmpty()) return 0
 
-    return 0
+    return numberString.sumOf { number ->
+        number.toIntOrNull()
+            ?.also { require(it >= 0) { "음수($it)는 입력할 수 없습니다." } }
+            ?: throw IllegalArgumentException("숫자가 아닌 값($number)은 입력할 수 없습니다.")
+    }
 }
 
 fun main() {
