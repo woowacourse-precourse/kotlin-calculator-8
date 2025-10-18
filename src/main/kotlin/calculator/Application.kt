@@ -4,7 +4,8 @@ import camp.nextstep.edu.missionutils.Console
 
 private fun stringCalculator(inputString: String) {
     val numberString = getDelimiterAndNumbers(inputString)
-    println(sumString(numberString))
+    val result = sumString(numberString)
+    println("결과 : $result")
 }
 
 private fun getDelimiterAndNumbers(inputString: String): List<String> {
@@ -12,12 +13,14 @@ private fun getDelimiterAndNumbers(inputString: String): List<String> {
     val customDelimiterRegex = Regex("//(.*)\\\\n(.*)")
     val customDelimiterResult = customDelimiterRegex.find(inputString)
     var numberString = inputString
+
     if (customDelimiterResult != null) {
         val customDelimiterString = customDelimiterResult.groupValues[1].trim()
         numberString = customDelimiterResult.groupValues[2].trim()
         val customChars = customDelimiterString.replace(Regex("""[\\-^\]]""")) { "\\${it.value}" }
         delimiter = "[$delimiter$customChars]"
     }
+
     if (numberString.isBlank()) return emptyList()
     return numberString.split(delimiter.toRegex())
 }
