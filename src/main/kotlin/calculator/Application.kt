@@ -12,13 +12,23 @@ object StringAddCalculator {
         if (body.isEmpty()) return 0
 
         val parts = delims.split(body)
+        require(parts.none { it.isBlank() }) { "빈 값은 허용되지 않습니다." }
+
         val numbers = parts.map { token ->
             val n = token.trim().toIntOrNull() ?: throw IllegalArgumentException("숫자만 입력하세요.")
+            require(n >= 0) { "음수는 허용되지 않습니다: $n" }
+            n
+        }
+        return numbers.sum()
     }
 
+    private fun parseCustom(input: String): Pair<Regex, String> {
         val nl = input.indexOf('\n')
+        require(nl >= 0) { "커스텀 구분자 형식이 잘못되었습니다." }
 
         val custom = input.substring(2, nl)
+        require(custom.isNotEmpty()) { "커스텀 구분자가 비어 있습니다." }
+        require(custom.length == 1) { "커스텀 구분자는 한 글자여야 합니다." }
 
         val regex = Regex("(?:${Regex.escape(custom)}|,|:)")
         val body = input.substring(nl + 1)
