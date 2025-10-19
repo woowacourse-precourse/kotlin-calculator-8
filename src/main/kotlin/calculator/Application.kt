@@ -12,6 +12,7 @@ object StringAddCalculator {
         if (body.isEmpty()) return 0
 
         val parts = delims.split(body)
+            val n = token.trim().toIntOrNull() ?: throw IllegalArgumentException("숫자만 입력하세요.")
     }
 
 }
