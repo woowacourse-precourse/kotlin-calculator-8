@@ -10,8 +10,8 @@ class ApplicationTest : NsTest() {
     @Test
     fun `커스텀 구분자 사용`() {
         assertSimpleTest {
-            run("//;\\n1")
-            assertThat(output()).contains("결과 : 1")
+            run("//;\\n1;2;3")
+            assertThat(output()).contains("결과 : 6")
         }
     }
 
@@ -22,7 +22,15 @@ class ApplicationTest : NsTest() {
         }
     }
 
-    override fun runMain() {
+    @Test
+    fun `일반 입력 테스트`() {
+        assertSimpleTest {
+            run("1,2,3")
+            assertThat(output()).contains("결과 : 6")
+        }
+    }
+
+        override fun runMain() {
         main()
     }
 }
