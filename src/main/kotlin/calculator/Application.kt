@@ -1,5 +1,9 @@
 package calculator
 
 fun main() {
-    // TODO: 프로그램 구현
+    val parser = StringParser()
+    val calculator = StringCalculator(parser)
+    val view = ConsoleView()
+    val controller = CalculatorController(calculator, view)
+    controller.run()
 }
