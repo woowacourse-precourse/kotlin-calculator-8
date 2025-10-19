@@ -37,4 +37,16 @@ object StringAddCalculator {
 }
 
 fun main() {
+    println("덧셈할 문자열을 입력해 주세요.")
+    val first = Console.readLine() ?: ""
+
+    var input = first.replace("\\n", "\n")
+
+    if (input.startsWith("//") && !input.contains('\n')) {
+        val second = Console.readLine() ?: ""
+        input = input + "\n" + second
+    }
+
+    val result = StringAddCalculator.add(input)
+    println("결과 : $result")
 }
