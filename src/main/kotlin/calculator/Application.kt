@@ -1,15 +1,17 @@
 package calculator
 
 fun main() {
-    val n = readLine() ?: ""
+    var n = readLine() ?: ""
     var new = ",|:"
     if(n == "") {
         print(0)
         return
     }
     if(n.startsWith("//")) {
-        val separate = n.indexOf("\n")
+        val separate = n.indexOf("\\n")
+        if(separate == -1) throw IllegalArgumentException()
         new = n.substring(2, separate)
+        n = n.substring(separate+2)
     }
     val arr = n.split(Regex(new))
 
@@ -25,5 +27,5 @@ fun main() {
     for(i in arr){
         sum += i.toInt()
     }
-    println(sum)
+    println("결과 : $sum")
 }
