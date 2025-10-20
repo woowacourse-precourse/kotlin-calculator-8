@@ -1,5 +1,10 @@
 package calculator
 
 fun main() {
-    // TODO: 프로그램 구현
+    val inputView = InputView()
+    val stringCalculator = StringCalculator()
+
+    val input = inputView.readInput()
+
+    stringCalculator.calculator(input)
 }
