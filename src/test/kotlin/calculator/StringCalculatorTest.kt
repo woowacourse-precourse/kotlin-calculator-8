@@ -1,7 +1,9 @@
 package calculator
 
 import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 
 class StringCalculatorTest {
     @Test
@@ -40,4 +42,10 @@ class StringCalculatorTest {
         assertEquals(6, result)
     }
 
+    @Test
+    fun `여러 음수 예외 테스트`() {
+        assertThrows<IllegalArgumentException> {
+            StringCalculator.add("-1,-2,3")
+        }
+    }
 }

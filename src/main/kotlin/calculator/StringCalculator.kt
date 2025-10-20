@@ -9,8 +9,16 @@ object StringCalculator {
         if (text.isNullOrBlank()) {
             return 0
         }
-        val numbers = splitText(text).filter { it.isNotEmpty() }
-        return numbers.sumOf {it.toInt()}
+
+        val numbers = splitText(text).filter { it.isNotEmpty() }.map { it.toInt() }
+
+        val negatives = numbers.filter { it < 0 }
+        if (negatives.isNotEmpty()) {
+            throw IllegalArgumentException()
+        }
+
+        return numbers.sum()
+
     }
 
     private fun splitText(text: String): List<String> {
