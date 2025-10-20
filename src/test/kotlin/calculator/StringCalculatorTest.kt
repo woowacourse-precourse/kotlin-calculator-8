@@ -32,4 +32,12 @@ class StringCalculatorTest {
         assertEquals(6, result)
     }
 
+    @Test
+    fun `커스텀 구분자 처리 테스트`() {
+        val input = "//;\n1;2;3"
+        val result = StringCalculator.add(input)
+
+        assertEquals(6, result)
+    }
+
 }
