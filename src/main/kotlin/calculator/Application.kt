@@ -1,5 +1,8 @@
 package calculator
 
+import calculator.config.ApplicationConfig
+
 fun main() {
-    // TODO: 프로그램 구현
+    val stringAdditionCalculatorController = ApplicationConfig().stringAdditionCalculatorController()
+    stringAdditionCalculatorController.run()
 }
